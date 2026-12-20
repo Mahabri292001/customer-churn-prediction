@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Churn Intelligence | Analytics Platform</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            CHURN<span>IQ.</span>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="#" class="nav-link active">◈ Executive Overview</a>
+        <a href="#analytics" class="nav-link">▤ Churn Analytics</a>
+        <a href="#customers" class="nav-link">♙ Customer Insights</a>
+
+        <div class="nav-label">INTELLIGENCE</div>
+
+        <a href="/predict" class="nav-link">✧ AI Prediction Center</a>
+        <a href="#retention" class="nav-link">◎ Retention Strategy</a>
+
+        <div class="nav-label">REPORTS</div>
+
+        <a href="#reports" class="nav-link">▧ Analytics Reports</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1 class="page-title">Executive Overview</h1>
+
+                <p class="page-subtitle">
+                    AI-powered customer churn and retention intelligence
+                </p>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="status">● SYSTEM ONLINE</span>
+
+                <div class="profile">AI</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- KPI SECTION -->
+        <section>
+
+            <h2 class="section-title">Business Performance</h2>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <p class="kpi-label">TOTAL CUSTOMERS</p>
+                    <h3 class="kpi-value cyan" id="total-customers">7,010</h3>
+                    <p class="kpi-note">Cleaned customer records</p>
+                </div>
+
+                <div class="kpi-card">
+                    <p class="kpi-label">CHURNED CUSTOMERS</p>
+                    <h3 class="kpi-value red" id="churned-customers">--</h3>
+                    <p class="kpi-note">Customers who left</p>
+                </div>
+
+                <div class="kpi-card">
+                    <p class="kpi-label">CHURN RATE</p>
+                    <h3 class="kpi-value orange" id="churn-rate">--</h3>
+                    <p class="kpi-note">Historical churn percentage</p>
+                </div>
+
+                <div class="kpi-card">
+                    <p class="kpi-label">RETAINED CUSTOMERS</p>
+                    <h3 class="kpi-value green" id="retained-customers">--</h3>
+                    <p class="kpi-note">Customers still active</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHARTS -->
+        <section id="analytics">
+
+            <h2 class="section-title">Customer Analytics</h2>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+
+                    <h3 class="chart-title">
+                        Customer Churn Distribution
+                    </h3>
+
+                    <div id="churn-chart" class="chart-area"></div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3 class="chart-title">
+                        Contract Analysis
+                    </h3>
+
+                    <div id="contract-chart" class="chart-area"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+
+                    <h3 class="chart-title">
+                        Monthly Charges Analysis
+                    </h3>
+
+                    <div id="charges-chart" class="chart-area"></div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3 class="chart-title">
+                        Customer Tenure Insights
+                    </h3>
+
+                    <div id="tenure-chart" class="chart-area"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER INSIGHTS -->
+        <section id="customers">
+
+            <h2 class="section-title">Customer Intelligence</h2>
+            <div class="kpi-grid risk-summary-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-info">
+            <p>High Risk Customers</p>
+            <h2 id="high-risk-count">0</h2>
+            <span>Churn Probability ≥ 70%</span>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-info">
+            <p>Medium Risk Customers</p>
+            <h2 id="medium-risk-count">0</h2>
+            <span>Churn Probability 40–69%</span>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-info">
+            <p>Low Risk Customers</p>
+            <h2 id="low-risk-count">0</h2>
+            <span>Churn Probability Below 40%</span>
+        </div>
+    </div>
+
+</div>
+
+            <div class="bottom-grid">
+
+                <div class="chart-card">
+
+                    <h3 class="chart-title">
+                        Customer Risk Overview
+                    </h3>
+
+                    <div id="risk-chart" class="chart-area"></div>
+                    <div id="ai-risk-distribution-chart" class="chart-area"></div>
+
+                </div>
+
+
+                <div class="chart-card" id="retention">
+
+                    <h3 class="chart-title">
+                        Retention Strategy
+                    </h3>
+
+                    <div style="margin-top: 20px; line-height: 2.2; color: #94A3B8; font-size: 13px;">
+
+                        <p>✧ Identify high-risk customers early.</p>
+
+                        <p>✧ Encourage long-term contracts.</p>
+
+                        <p>✧ Improve customer support experience.</p>
+
+                        <p>✧ Review pricing and payment patterns.</p>
+
+                        <p>✧ Offer personalized retention plans.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- TOP 10 HIGH RISK CUSTOMERS -->
+
+<section class="chart-card customer-intelligence">
+
+    <h3 class="chart-title">
+        Top 10 High-Risk Customers
+    </h3>
+
+    <p style="color:#94A3B8; font-size:13px; margin-bottom:20px;">
+        Customers with the highest AI-predicted churn probability.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Customer Ref</th>
+                    <th>Tenure</th>
+                    <th>Contract</th>
+                    <th>Monthly Charges</th>
+                    <th>Churn Probability</th>
+                    <th>Historical Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="top-risk-table-body">
+
+                <tr>
+                    <td colspan="6">Loading high-risk customers...</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- AI RETENTION RECOMMENDATIONS -->
+
+<section class="chart-card customer-intelligence">
+
+    <h3 class="chart-title">
+        AI Retention Recommendation Engine
+    </h3>
+
+    <p style="color:#94A3B8; font-size:13px; margin-bottom:20px;">
+        Personalized retention strategies for high-risk customers.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Customer Ref</th>
+                    <th>Churn Probability</th>
+                    <th>Contract</th>
+                    <th>Monthly Charges</th>
+                    <th>Recommended Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="retention-table-body">
+
+                <tr>
+                    <td colspan="5">Loading recommendations...</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ANALYTICS REPORTS -->
+
+<section class="chart-card customer-intelligence">
+
+    <h3 class="chart-title">
+        Analytics Reports
+    </h3>
+
+    <p style="color:#94A3B8; font-size:13px; margin-bottom:20px;">
+        Download complete customer churn and AI risk analysis.
+    </p>
+
+    <a href="/download/risk-report" download
+       class="download-report-btn">
+
+        <span>⬇</span>
+        Download Customer Risk Report (CSV)
+
+    </a>
+
+</section>
+        <!-- FOOTER -->
+        <footer style="text-align:center; margin-top:40px; color:#64748b; font-size:11px;">
+
+            CHURN IQ | AI CUSTOMER INTELLIGENCE PLATFORM
+
+        </footer>
+    <section class="chart-card customer-intelligence">
+
+    <div class="chart-header">
+        <div>
+            <h2>Customer Risk Intelligence</h2>
+            <p>Explore customer records and historical churn status</p>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="customer-filters">
+
+        <input
+            type="text"
+            id="customer-search"
+            placeholder="Search customers..."
+        >
+
+        <select id="contract-filter">
+            <option value="All">All Contracts</option>
+            <option value="Month-to-month">Month-to-month</option>
+            <option value="One year">One year</option>
+            <option value="Two year">Two year</option>
+        </select>
+
+        <select id="status-filter">
+            <option value="All">All Status</option>
+            <option value="Yes">Churned</option>
+            <option value="No">Retained</option>
+        </select>
+
+    </div>
+
+    <p id="customer-count">Loading customer records...</p>
+
+    <!-- CUSTOMER TABLE -->
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+    <tr>
+        <th>Customer Ref</th>
+        <th>Tenure</th>
+        <th>Contract</th>
+        <th>Monthly Charges</th>
+        <th>Total Charges</th>
+        <th>Historical Status</th>
+        <th>Churn Probability</th>
+        <th>AI Risk Level</th>
+        <th>AI Prediction</th>
+    </tr>
+</thead>
+
+            <tbody id="customer-table-body">
+                <tr>
+                    <td colspan="6">Loading...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+<!-- PAGINATION -->
+<div class="pagination-container">
+    <p id="pagination-info">Showing 0 customers</p>
+
+    <div class="pagination-buttons">
+        <button id="prev-page" disabled>Previous</button>
+        <span id="current-page">Page 1</span>
+        <button id="next-page">Next</button>
+    </div>
+</div>
+</section>
+    </main>
+
+</div>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+<!-- CUSTOMER RISK INTELLIGENCE -->
+
+
+</body>
+</html>
